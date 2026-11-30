@@ -5,6 +5,7 @@ const { join } = require("node:path");
 const tipos = new Map([
   ["proyecto1.html", "text/html; charset=utf-8"],
   ["Color.css", "text/css; charset=utf-8"],
+  ["Botones.js", "text/javascript; charset=utf-8"],
   ["recados.txt", "text/plain; charset=utf-8"]
 ]);
 
