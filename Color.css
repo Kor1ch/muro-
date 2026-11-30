@@ -42,12 +42,6 @@ li b {
   color: #333;
 }
 
-/* Un color distinto para cada recado */
-li:nth-child(1) { background-color: #f3e58f; }  /* amarillo */
-li:nth-child(2) { background-color: #cdeef2; }  /* azul claro */
-li:nth-child(3) { background-color: #d8f0d2; }  /* verde claro */
-li:nth-child(4) { background-color: #f5d5e0; }  /* rosa */
-
 button {
   background-color: #2e9e4f;
   color: white;
@@ -61,4 +55,13 @@ button {
 
 button:hover {
   background-color: #247d3e;
+}
+
+.borrar-recado {
+  display: block;
+  background-color: #a82626;
+}
+
+.borrar-recado:hover {
+  background-color: #821c1c;
 }
