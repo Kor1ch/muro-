@@ -23,7 +23,8 @@ ul {
   padding: 0;
   display: grid;
   grid-template-columns: 1fr 1fr;
-  gap: 16px;
+  gap: 90px 24px;
+  margin: 46px 12px;
 }
 
 li {

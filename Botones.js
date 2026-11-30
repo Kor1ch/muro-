@@ -2,6 +2,16 @@ const colores = ["#f3e58f", "#cdeef2", "#d8f0d2", "#f5d5e0"];
 const lista = document.getElementById("lista");
 const boton = document.getElementById("publicar-recado");
 
+function girarRecado(tarjeta) {
+  const grados = 165 + Math.floor(Math.random() * 31);
+  tarjeta.style.transform = "rotate(" + grados + "deg)";
+}
+
+for (const tarjeta of lista.children) {
+  girarRecado(tarjeta);
+}
+
+
 function publicarRecado() {
   const nombre = prompt("Escribe tu nombre")?.trim();
   if (!nombre) return;
@@ -17,6 +27,7 @@ function publicarRecado() {
   autor.textContent = nombre + ":";
   mensaje.textContent = texto;
   tarjeta.append(autor, " ", mensaje);
+  girarRecado(tarjeta);
   lista.append(tarjeta);
 }
 
