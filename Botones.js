@@ -3,7 +3,8 @@ const lista = document.getElementById("lista");
 const boton = document.getElementById("publicar-recado");
 
 function girarRecado(tarjeta) {
-  const grados = 165 + Math.floor(Math.random() * 31);
+  const angulos = [-4, -3, -2, 2, 3, 4];
+  const grados = angulos[Math.floor(Math.random() * angulos.length)];
   tarjeta.style.transform = "rotate(" + grados + "deg)";
 }
 
