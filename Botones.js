@@ -1,3 +1,4 @@
+const colores = ["#f3e58f", "#cdeef2", "#d8f0d2", "#f5d5e0"];
 const lista = document.getElementById("lista");
 const boton = document.getElementById("publicar-recado");
 
@@ -9,6 +10,7 @@ function publicarRecado() {
   if (!texto) return;
 
   const tarjeta = document.createElement("li");
+  tarjeta.style.backgroundColor = colores[Math.floor(Math.random() * colores.length)];
   const autor = document.createElement("b");
   const mensaje = document.createElement("span");
 
