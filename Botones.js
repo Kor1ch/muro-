@@ -1,9 +1,18 @@
 const lista = document.getElementById("lista");
 const publicar = document.getElementById("publicar");
 
+function agregarBotonEliminar(nota) {
+  const boton = document.createElement("button");
+  boton.type = "button";
+  boton.textContent = "Eliminar";
+  boton.addEventListener("click", () => nota.remove());
+  nota.append(" ", boton);
+}
+
 function agregarRecado(texto) {
   const nota = document.createElement("li");
   nota.textContent = texto;
+  agregarBotonEliminar(nota);
   lista.append(nota);
 }
 
@@ -32,5 +41,7 @@ async function cargarRecados() {
     publicar.disabled = false;
   }
 }
+
+for (const nota of lista.children) agregarBotonEliminar(nota);
 
 cargarRecados();
