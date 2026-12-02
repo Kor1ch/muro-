@@ -14,3 +14,23 @@ publicar.addEventListener("click", () => {
   const recado = prompt("Escribe tu recado")?.trim();
   if (recado) agregarRecado(nombre + ": " + recado);
 });
+
+async function cargarRecados() {
+  if (location.protocol === "file:") return;
+
+  publicar.disabled = true;
+  try {
+    const respuesta = await fetch("/recados");
+    if (!respuesta.ok) return;
+
+    const recados = await respuesta.json();
+    lista.replaceChildren();
+    recados.forEach(agregarRecado);
+  } catch (error) {
+    console.error("No se pudieron cargar los recados.", error);
+  } finally {
+    publicar.disabled = false;
+  }
+}
+
+cargarRecados();
