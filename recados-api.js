@@ -112,4 +112,22 @@ async function responderRecados(peticion, respuesta, ruta) {
   }
 }
 
-module.exports = { responderRecados };
+const rutasPublicas = new Set(["/", "/proyecto1.html", "/Color.css", "/Botones.js", "/recados.txt"]);
+
+function conRutasDelMuro(servirArchivo) {
+  return (peticion, respuesta) => {
+    const ruta = peticion.url.split("?", 1)[0];
+    if (ruta === "/api/recados" || ruta.startsWith("/api/recados/")) {
+      responderRecados(peticion, respuesta, ruta);
+      return;
+    }
+
+    if (!rutasPublicas.has(ruta) || !["GET", "HEAD"].includes(peticion.method)) {
+      respuesta.writeHead(404).end("No encontrado");
+      return;
+    }
+    servirArchivo(peticion, respuesta, ruta);
+  };
+}
+
+module.exports = { conRutasDelMuro };
