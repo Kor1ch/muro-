@@ -20,6 +20,9 @@ main {
 }
 
 #lista li {
+  display: flex;
+  flex-direction: column;
+  row-gap: 12px;
   padding: 16px;
   min-height: 80px;
   background: var(--fondo-recado, #fff2a6);
@@ -60,4 +63,14 @@ button {
   border-radius: 4px;
   font: inherit;
   cursor: pointer;
+}
+
+#lista li > button {
+  align-self: flex-end;
+  margin-top: auto;
+  background: #a82626;
+}
+
+#lista li > button:hover {
+  background: #861e1e;
 }
