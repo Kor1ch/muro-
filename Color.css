@@ -22,11 +22,35 @@ main {
 #lista li {
   padding: 16px;
   min-height: 80px;
-  background: #fff2a6;
+  background: var(--fondo-recado, #fff2a6);
+  rotate: var(--giro-recado, -2deg);
   border-radius: 4px;
   box-shadow: 0 2px 5px #0002;
   overflow-wrap: anywhere;
 }
+
+#lista li:nth-child(4n + 2) {
+  --fondo-recado: #cdeef2;
+  --giro-recado: 3deg;
+}
+
+#lista li:nth-child(4n + 3) {
+  --fondo-recado: #d8f0d2;
+  --giro-recado: -3deg;
+}
+
+#lista li:nth-child(4n + 4) {
+  --fondo-recado: #f5d5e0;
+  --giro-recado: 2deg;
+}
+
+@supports (rotate: random(element-scoped, -3deg, 3deg)) {
+  #lista li {
+    background-color: hsl(random(element-scoped, 0, 359) 70% 86%);
+    rotate: random(element-scoped, -3deg, 3deg);
+  }
+}
+
 
 button {
   padding: 10px 16px;
