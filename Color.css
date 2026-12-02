@@ -1,0 +1,39 @@
+body {
+  margin: 0;
+  padding: 32px 20px;
+  background: #f7f5ef;
+  color: #272525;
+  font-family: system-ui, sans-serif;
+}
+
+main {
+  max-width: 720px;
+  margin: 0 auto;
+}
+
+#lista {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 180px), 1fr));
+  gap: 16px;
+  list-style: none;
+  padding: 0;
+}
+
+#lista li {
+  padding: 16px;
+  min-height: 80px;
+  background: #fff2a6;
+  border-radius: 4px;
+  box-shadow: 0 2px 5px #0002;
+  overflow-wrap: anywhere;
+}
+
+button {
+  padding: 10px 16px;
+  background: #245d47;
+  color: white;
+  border: 0;
+  border-radius: 4px;
+  font: inherit;
+  cursor: pointer;
+}
