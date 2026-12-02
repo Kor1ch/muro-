@@ -100,4 +100,16 @@ async function atenderRecados(peticion, respuesta, ruta) {
   return false;
 }
 
-module.exports = { atenderRecados };
+async function responderRecados(peticion, respuesta, ruta) {
+  try {
+    if (!await atenderRecados(peticion, respuesta, ruta)) {
+      enviarJson(respuesta, 404, { error: "No encontrado" });
+    }
+  } catch (error) {
+    console.error(error);
+    if (respuesta.headersSent) respuesta.end();
+    else enviarJson(respuesta, 500, { error: "No se pudo completar la operación." });
+  }
+}
+
+module.exports = { responderRecados };
